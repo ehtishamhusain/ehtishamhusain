@@ -16,11 +16,11 @@ import os
 import random
 import urllib.request
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-LOGO_PATH = ASSETS / "logo-source.png"
+LOGO_PATH = ASSETS / "portrait-source.png"
 
 USERNAME = os.getenv("GITHUB_USERNAME", "ehtishamhusain")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
@@ -252,45 +252,52 @@ def svg_wrap(width: int, height: int, body: str, extra_css: str = "") -> str:
 
 
 def build_logo_mosaic(x0: int, y0: int, grid_size: int, cell: int, gap: int, theme: dict, is_dark: bool) -> str:
-    """Convert logo-source.png into an animated square pixel mosaic."""
+    """Convert portrait-source.png into an animated duotone Amber square pixel portrait."""
     rects = []
     if LOGO_PATH.exists():
-        img = Image.open(LOGO_PATH).convert("RGB").resize((grid_size, grid_size), Image.Resampling.LANCZOS)
+        img = Image.open(LOGO_PATH).convert("L")
+        img = ImageOps.autocontrast(img, cutoff=2)
+        img = ImageEnhance.Contrast(img).enhance(1.38)
+        img = img.resize((grid_size, grid_size), Image.Resampling.LANCZOS)
         px = img.load()
-        cx = cy = (grid_size - 1) / 2.0
+
+        # Rich 7-step duotone Amber Gold ramps (inspired by the contribution-pixel portrait style)
+        dark_ramp = [
+            "#0D0F14",  # deepest shadow
+            "#22180A",  # dark warm bronze
+            "#4A2D09",  # deep amber
+            "#7C420A",  # burnt amber
+            "#B45309",  # warm amber
+            "#D97706",  # bright amber gold
+            "#F59E0B",  # honey gold
+            "#FDE68A",  # warm cream highlight
+        ]
+        light_ramp = [
+            "#1C1308",  # deepest espresso shadow
+            "#452709",  # dark bronze
+            "#78350F",  # deep amber
+            "#92400E",  # warm amber
+            "#B45309",  # golden amber
+            "#D97706",  # bright amber
+            "#F59E0B",  # soft gold
+            "#FAF9F6",  # alabaster highlight
+        ]
+        ramp = dark_ramp if is_dark else light_ramp
+
         for row in range(grid_size):
             for col in range(grid_size):
-                dist = ((col - cx) ** 2 + (row - cy) ** 2) ** 0.5
-                if dist > grid_size * 0.49:
-                    continue
-                r, g, b = px[col, row]
-                lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-                # Highlight the amber dot inside the emblem
-                if r > 170 and g > 85 and b < 70:
-                    fill = theme["accent"]
-                elif is_dark:
-                    if lum > 0.65:
-                        fill = "#FAF9F6"
-                    elif lum > 0.38:
-                        fill = "#D6D3D1"
-                    elif lum > 0.18:
-                        fill = "#57534E"
-                    else:
-                        fill = "#161B26"
-                else:
-                    if lum > 0.65:
-                        fill = "#FFFFFF"
-                    elif lum > 0.38:
-                        fill = "#D6D3D1"
-                    elif lum > 0.18:
-                        fill = "#57534E"
-                    else:
-                        fill = "#090B10"
-                delay = round(0.02 * (row + col) * 0.55, 2)
+                # Subtle rounded-square frame mask
+                val = px[col, row] / 255.0
+                idx = min(len(ramp) - 1, int(val * len(ramp)))
+                fill = ramp[idx]
+                delay = round(0.015 * (row + col) * 0.45, 2)
                 x = x0 + col * (cell + gap)
                 y = y0 + row * (cell + gap)
+                # Slightly shrink deepest shadow pixels on dark background for depth
+                if is_dark and idx == 0:
+                    continue
                 rects.append(
-                    f'<rect class="px" style="animation-delay:{delay}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{fill}"/>'
+                    f'<rect class="px" style="animation-delay:{delay}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1.2" fill="{fill}"/>'
                 )
     return "\n  ".join(rects)
 
@@ -298,7 +305,7 @@ def build_logo_mosaic(x0: int, y0: int, grid_size: int, cell: int, gap: int, the
 def build_hero(theme_name: str, t: dict) -> str:
     w, h = 920, 270
     is_dark = theme_name == "dark"
-    mosaic = build_logo_mosaic(x0=34, y0=32, grid_size=22, cell=7, gap=2, theme=t, is_dark=is_dark)
+    mosaic = build_logo_mosaic(x0=32, y0=30, grid_size=30, cell=5.8, gap=1.2, theme=t, is_dark=is_dark)
 
     # Pixel-block text: "EHTISHAM"
     word = "EHTISHAM"
