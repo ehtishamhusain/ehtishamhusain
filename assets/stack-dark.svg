@@ -1,97 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" width="920" height="210" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 188" width="920" height="188" role="img">
   <style>
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
     @keyframes pop {
-      0% { opacity: 0; transform: scale(0.3); }
+      0% { opacity: 0; transform: scale(0.35); }
       100% { opacity: 1; transform: scale(1); }
     }
     @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(8px); }
+      0% { opacity: 0; transform: translateY(7px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    @keyframes growY {
-      0% { transform: scaleY(0); }
-      100% { transform: scaleY(1); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-    .px { opacity: 0; animation: pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-box: fill-box; transform-origin: center; }
-    .fu { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .bar { transform-box: fill-box; transform-origin: bottom center; animation: growY 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .dot-pulse { animation: pulse 2.2s ease-in-out infinite; }
-    
+    .px { opacity: 0; animation: pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+    .fu { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
   
-  <rect width="920" height="210" rx="16" fill="#0F1219" stroke="#222733" stroke-width="1.5"/>
-  <rect x="0" y="0" width="920" height="42" rx="16" fill="#090B10"/>
-  <rect x="0" y="26" width="920" height="16" fill="#090B10"/>
-  <line x1="0" y1="42" x2="920" y2="42" stroke="#222733" stroke-width="1"/>
-  <rect x="20" y="15" width="12" height="12" rx="2" fill="#14B8A6"/>
-  <text class="mono" x="42" y="25" font-size="12.5" font-weight="800" fill="#FAF9F6">stack</text>
-  <text class="mono" x="92" y="25" font-size="11.5" fill="#4B5563">ls ~/stack | wc -l  -&gt;  12</text>
-  <g class="fu" style="animation-delay:0.06s">
-      <rect x="26" y="62" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="38" y="75" width="32" height="32" rx="7" fill="#3776AB"/>
-      <text class="mono" x="54" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">PY</text>
-      <text class="sans" x="80" y="95" font-size="12.5" font-weight="700" fill="#FAF9F6">Python</text>
-    </g><g class="fu" style="animation-delay:0.1s">
-      <rect x="174" y="62" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="186" y="75" width="32" height="32" rx="7" fill="#3178C6"/>
-      <text class="mono" x="202" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">TS</text>
-      <text class="sans" x="228" y="95" font-size="12.5" font-weight="700" fill="#FAF9F6">TypeScript</text>
-    </g><g class="fu" style="animation-delay:0.15s">
-      <rect x="322" y="62" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="334" y="75" width="32" height="32" rx="7" fill="#D97706"/>
-      <text class="mono" x="350" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">JS</text>
-      <text class="sans" x="376" y="95" font-size="12.5" font-weight="700" fill="#FAF9F6">JavaScript</text>
+  <rect width="920" height="188" fill="#0D1117"/>
+  
+  <rect x="20" y="16" width="10" height="10" rx="2" fill="#F59E0B"/>
+  <text class="mono" x="38" y="26" font-size="13" font-weight="800" fill="#F0F6FC">stack</text>
+  <text class="mono" x="97" y="26" font-size="11.5" fill="#484F58">ls ~/stack | wc -l  12</text>
+  <line x1="20" y1="38" x2="900" y2="38" stroke="#1F242C" stroke-width="1"/>
+
+  <g class="fu" style="animation-delay:0.04s">
+      <rect x="20" y="56" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="32" y="68" width="32" height="32" rx="6" fill="#3776AB"/>
+      <text class="mono" x="48" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">PY</text>
+      <text class="sans" x="74" y="88" font-size="12" font-weight="700" fill="#F0F6FC">Python</text>
+    </g><g class="fu" style="animation-delay:0.08s">
+      <rect x="169" y="56" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="181" y="68" width="32" height="32" rx="6" fill="#3178C6"/>
+      <text class="mono" x="197" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">TS</text>
+      <text class="sans" x="223" y="88" font-size="12" font-weight="700" fill="#F0F6FC">TypeScript</text>
+    </g><g class="fu" style="animation-delay:0.12s">
+      <rect x="318" y="56" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="330" y="68" width="32" height="32" rx="6" fill="#EAB308"/>
+      <text class="mono" x="346" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#090B10">JS</text>
+      <text class="sans" x="372" y="88" font-size="12" font-weight="700" fill="#F0F6FC">JavaScript</text>
+    </g><g class="fu" style="animation-delay:0.16s">
+      <rect x="467" y="56" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="479" y="68" width="32" height="32" rx="6" fill="#F0F6FC"/>
+      <text class="mono" x="495" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#090B10">NX</text>
+      <text class="sans" x="521" y="88" font-size="12" font-weight="700" fill="#F0F6FC">Next.js</text>
     </g><g class="fu" style="animation-delay:0.2s">
-      <rect x="470" y="62" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="482" y="75" width="32" height="32" rx="7" fill="#0F766E"/>
-      <text class="mono" x="498" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">NX</text>
-      <text class="sans" x="524" y="95" font-size="12.5" font-weight="700" fill="#FAF9F6">Next.js</text>
+      <rect x="616" y="56" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="628" y="68" width="32" height="32" rx="6" fill="#38BDF8"/>
+      <text class="mono" x="644" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">RE</text>
+      <text class="sans" x="670" y="88" font-size="12" font-weight="700" fill="#F0F6FC">React</text>
     </g><g class="fu" style="animation-delay:0.24s">
-      <rect x="618" y="62" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="630" y="75" width="32" height="32" rx="7" fill="#0284C7"/>
-      <text class="mono" x="646" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">RE</text>
-      <text class="sans" x="672" y="95" font-size="12.5" font-weight="700" fill="#FAF9F6">React</text>
+      <rect x="765" y="56" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="777" y="68" width="32" height="32" rx="6" fill="#14B8A6"/>
+      <text class="mono" x="793" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">TW</text>
+      <text class="sans" x="819" y="88" font-size="12" font-weight="700" fill="#F0F6FC">Tailwind</text>
     </g><g class="fu" style="animation-delay:0.28s">
-      <rect x="766" y="62" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="778" y="75" width="32" height="32" rx="7" fill="#0D9488"/>
-      <text class="mono" x="794" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">TW</text>
-      <text class="sans" x="820" y="95" font-size="12.5" font-weight="700" fill="#FAF9F6">Tailwind</text>
-    </g><g class="fu" style="animation-delay:0.33s">
-      <rect x="26" y="134" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="38" y="147" width="32" height="32" rx="7" fill="#10B981"/>
-      <text class="mono" x="54" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">SB</text>
-      <text class="sans" x="80" y="167" font-size="12.5" font-weight="700" fill="#FAF9F6">Supabase</text>
-    </g><g class="fu" style="animation-delay:0.38s">
-      <rect x="174" y="134" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="186" y="147" width="32" height="32" rx="7" fill="#4169E1"/>
-      <text class="mono" x="202" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">PG</text>
-      <text class="sans" x="228" y="167" font-size="12.5" font-weight="700" fill="#FAF9F6">PostgreSQL</text>
-    </g><g class="fu" style="animation-delay:0.42s">
-      <rect x="322" y="134" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="334" y="147" width="32" height="32" rx="7" fill="#F38020"/>
-      <text class="mono" x="350" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">CF</text>
-      <text class="sans" x="376" y="167" font-size="12.5" font-weight="700" fill="#FAF9F6">Cloudflare</text>
-    </g><g class="fu" style="animation-delay:0.46s">
-      <rect x="470" y="134" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="482" y="147" width="32" height="32" rx="7" fill="#B45309"/>
-      <text class="mono" x="498" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MD</text>
-      <text class="sans" x="524" y="167" font-size="12.5" font-weight="700" fill="#FAF9F6">MDX</text>
-    </g><g class="fu" style="animation-delay:0.51s">
-      <rect x="618" y="134" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="630" y="147" width="32" height="32" rx="7" fill="#0F766E"/>
-      <text class="mono" x="646" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MC</text>
-      <text class="sans" x="672" y="167" font-size="12.5" font-weight="700" fill="#FAF9F6">MCP</text>
-    </g><g class="fu" style="animation-delay:0.55s">
-      <rect x="766" y="134" width="134" height="58" rx="10" fill="#090B10" stroke="#222733" stroke-width="1"/>
-      <rect x="778" y="147" width="32" height="32" rx="7" fill="#F05032"/>
-      <text class="mono" x="794" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">GT</text>
-      <text class="sans" x="820" y="167" font-size="12.5" font-weight="700" fill="#FAF9F6">Git</text>
+      <rect x="20" y="124" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="32" y="136" width="32" height="32" rx="6" fill="#10B981"/>
+      <text class="mono" x="48" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">SB</text>
+      <text class="sans" x="74" y="156" font-size="12" font-weight="700" fill="#F0F6FC">Supabase</text>
+    </g><g class="fu" style="animation-delay:0.32s">
+      <rect x="169" y="124" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="181" y="136" width="32" height="32" rx="6" fill="#3B82F6"/>
+      <text class="mono" x="197" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">PG</text>
+      <text class="sans" x="223" y="156" font-size="12" font-weight="700" fill="#F0F6FC">Postgres</text>
+    </g><g class="fu" style="animation-delay:0.36s">
+      <rect x="318" y="124" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="330" y="136" width="32" height="32" rx="6" fill="#F97316"/>
+      <text class="mono" x="346" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">CF</text>
+      <text class="sans" x="372" y="156" font-size="12" font-weight="700" fill="#F0F6FC">Cloudflare</text>
+    </g><g class="fu" style="animation-delay:0.4s">
+      <rect x="467" y="124" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="479" y="136" width="32" height="32" rx="6" fill="#D97706"/>
+      <text class="mono" x="495" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MD</text>
+      <text class="sans" x="521" y="156" font-size="12" font-weight="700" fill="#F0F6FC">MDX</text>
+    </g><g class="fu" style="animation-delay:0.44s">
+      <rect x="616" y="124" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="628" y="136" width="32" height="32" rx="6" fill="#0F766E"/>
+      <text class="mono" x="644" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MC</text>
+      <text class="sans" x="670" y="156" font-size="12" font-weight="700" fill="#F0F6FC">MCP</text>
+    </g><g class="fu" style="animation-delay:0.48s">
+      <rect x="765" y="124" width="136" height="56" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+      <rect x="777" y="136" width="32" height="32" rx="6" fill="#F05032"/>
+      <text class="mono" x="793" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">GT</text>
+      <text class="sans" x="819" y="156" font-size="12" font-weight="700" fill="#F0F6FC">Git</text>
     </g>
 
 </svg>
