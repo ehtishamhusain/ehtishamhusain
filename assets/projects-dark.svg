@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 294" width="920" height="294" role="img">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes growY {
+      0% { transform: scaleY(0); }
+      100% { transform: scaleY(1); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .px { opacity: 0; animation: pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+    .fu { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .bar { transform-box: fill-box; transform-origin: bottom center; animation: growY 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .dot-pulse { animation: pulse 2.2s ease-in-out infinite; }
+    
+  </style>
+  
+  <rect width="920" height="294" rx="16" fill="#0F1219" stroke="#222733" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="42" rx="16" fill="#090B10"/>
+  <rect x="0" y="26" width="920" height="16" fill="#090B10"/>
+  <line x1="0" y1="42" x2="920" y2="42" stroke="#222733" stroke-width="1"/>
+  <rect x="20" y="15" width="12" height="12" rx="2" fill="#F59E0B"/>
+  <text class="mono" x="42" y="25" font-size="12.5" font-weight="800" fill="#FAF9F6">projects</text>
+  <text class="mono" x="116" y="25" font-size="11.5" fill="#4B5563">gh repo list --featured</text>
+  <g class="fu" style="animation-delay:0.1s">
+      <rect x="24" y="58" width="426" height="108" rx="12" fill="#090B10" stroke="#222733" stroke-width="1"/>
+      <rect x="24" y="70" width="3.5" height="84" rx="1.5" fill="#F59E0B"/>
+      <text class="mono" x="42" y="86" font-size="13.5" font-weight="800" fill="#FAF9F6">thelongcompile.in</text>
+      <text class="mono" x="434" y="85" text-anchor="end" font-size="9.5" font-weight="700" fill="#F59E0B">PRIVATE · LIVE</text>
+      <text class="sans" x="42" y="110" font-size="11.5" fill="#9CA3AF">Editorial home for plain-English Python, MCP (12-part),</text><text class="sans" x="42" y="126" font-size="11.5" fill="#9CA3AF">Git, and LLM guides, 2 Kindle books &amp; a quiet builder</text>
+      <text class="mono" x="42" y="150" font-size="10" fill="#4B5563">Next.js · TypeScript · MDX · Supabase · Cloudflare</text>
+    </g><g class="fu" style="animation-delay:0.18s">
+      <rect x="470" y="58" width="426" height="108" rx="12" fill="#090B10" stroke="#222733" stroke-width="1"/>
+      <rect x="470" y="70" width="3.5" height="84" rx="1.5" fill="#10B981"/>
+      <text class="mono" x="488" y="86" font-size="13.5" font-weight="800" fill="#FAF9F6">biteshare.in</text>
+      <text class="mono" x="880" y="85" text-anchor="end" font-size="9.5" font-weight="700" fill="#10B981">PRIVATE · LIVE</text>
+      <text class="sans" x="488" y="110" font-size="11.5" fill="#9CA3AF">A project dedicated to reducing hunger and food waste by</text><text class="sans" x="488" y="126" font-size="11.5" fill="#9CA3AF">connecting surplus food with communities via live maps &amp;</text>
+      <text class="mono" x="488" y="150" font-size="10" fill="#4B5563">Next.js · TypeScript · Supabase Realtime · Leaflet</text>
+    </g><g class="fu" style="animation-delay:0.26s">
+      <rect x="24" y="182" width="426" height="108" rx="12" fill="#090B10" stroke="#222733" stroke-width="1"/>
+      <rect x="24" y="194" width="3.5" height="84" rx="1.5" fill="#14B8A6"/>
+      <text class="mono" x="42" y="210" font-size="13.5" font-weight="800" fill="#FAF9F6">zen-study-planner</text>
+      <text class="mono" x="434" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#14B8A6">PUBLIC · LIVE</text>
+      <text class="sans" x="42" y="234" font-size="11.5" fill="#9CA3AF">Calm cognitive workspace combining Pomodoro deep-focus</text><text class="sans" x="42" y="250" font-size="11.5" fill="#9CA3AF">timers, spaced-repetition flashcards &amp; AI-generated</text>
+      <text class="mono" x="42" y="274" font-size="10" fill="#4B5563">React · Next.js · Tailwind CSS · AI</text>
+    </g><g class="fu" style="animation-delay:0.34s">
+      <rect x="470" y="182" width="426" height="108" rx="12" fill="#090B10" stroke="#222733" stroke-width="1"/>
+      <rect x="470" y="194" width="3.5" height="84" rx="1.5" fill="#F43F5E"/>
+      <text class="mono" x="488" y="210" font-size="13.5" font-weight="800" fill="#FAF9F6">ai-answer-evaluator</text>
+      <text class="mono" x="880" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#F43F5E">R&amp;D · PYTHON</text>
+      <text class="sans" x="488" y="234" font-size="11.5" fill="#9CA3AF">Handwritten exam script grading pipeline combining</text><text class="sans" x="488" y="250" font-size="11.5" fill="#9CA3AF">multi-layer OCR extraction with semantic NLP scoring</text>
+      <text class="mono" x="488" y="274" font-size="10" fill="#4B5563">Python · OCR · NLP · Deep Learning</text>
+    </g>
+
+</svg>
